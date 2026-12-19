@@ -1,0 +1,333 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  font-family:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-serif-holiday {
+  font-family:
+    "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+}
+
+.font-handwriting {
+  font-family:
+    "Caveat", "Brush Script MT", "Apple Chancery", "Segoe Script", cursive;
+}
+
+/* Base del sistema de temas (solo cambian colores y formas; nunca dimensiones) */
+.santa-shell {
+  background-color: var(--page-bg);
+  background-image: var(--page-pattern);
+  color: var(--text-main);
+  transition:
+    background-color 280ms ease,
+    color 280ms ease;
+}
+
+.santa-card {
+  border-radius: var(--radius-card);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    border-radius 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.santa-input {
+  border-radius: var(--radius-input);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    border-radius 220ms ease,
+    color 220ms ease;
+}
+
+.santa-chip {
+  border-radius: var(--radius-chip);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    border-radius 220ms ease,
+    color 200ms ease;
+}
+
+.santa-btn {
+  border-radius: var(--radius-btn);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    border-radius 220ms ease,
+    filter 200ms ease;
+}
+
+.santa-dock-item {
+  border-radius: var(--radius-dock);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    border-radius 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+}
+
+/* 1. SANTA CLÁSICO (papel antiguo, rojo oscuro, verde pino, dorado) */
+.santa-shell[data-santa-theme="clasico"] {
+  --page-bg: #f2e4c8;
+  --page-pattern:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.72) 0%, transparent 60%),
+    radial-gradient(circle at 12% 15%, rgba(130, 23, 23, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(15, 61, 34, 0.08) 0%, transparent 42%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 98, 57, 0.03) 0px,
+      rgba(139, 98, 57, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  --text-main: #221410;
+  --snow-color: rgba(120, 142, 168, 0.78);
+  --snow-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+  --stamp-hole: #fcf5e5;
+  --stamp-a: #6b1111;
+  --stamp-b: #0f3d22;
+  --stamp-c: #b45309;
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-chip: 9999px;
+  --radius-btn: 12px;
+  --radius-dock: 14px;
+}
+
+/* 2. SANTA INFLUENCER (noche TikTok/IG, magenta, cian, dorado) */
+.santa-shell[data-santa-theme="influencer"] {
+  --page-bg: #0b0e1a;
+  --page-pattern:
+    radial-gradient(circle at 12% 8%, rgba(255, 45, 85, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.14) 0%, transparent 48%);
+  --text-main: #f8fafc;
+  --snow-color: rgba(240, 249, 255, 0.85);
+  --snow-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
+  --stamp-hole: #13182b;
+  --stamp-a: #ff2d55;
+  --stamp-b: #06b6d4;
+  --stamp-c: #f59e0b;
+  --radius-card: 24px;
+  --radius-input: 16px;
+  --radius-chip: 9999px;
+  --radius-btn: 16px;
+  --radius-dock: 20px;
+}
+
+/* 3. SANTA GAMER (esports RGB, carbón, morado neón, verde gamer) */
+.santa-shell[data-santa-theme="gamer"] {
+  --page-bg: #090912;
+  --page-pattern:
+    radial-gradient(circle at 15% 15%, rgba(147, 51, 234, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.18) 0%, transparent 42%),
+    linear-gradient(rgba(124, 58, 237, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+  --text-main: #f4f4f5;
+  --snow-color: rgba(167, 243, 208, 0.82);
+  --snow-shadow: 0 0 8px rgba(147, 51, 234, 0.6);
+  --stamp-hole: #141225;
+  --stamp-a: #9333ea;
+  --stamp-b: #22c55e;
+  --stamp-c: #06b6d4;
+  --radius-card: 4px;
+  --radius-input: 4px;
+  --radius-chip: 4px;
+  --radius-btn: 4px;
+  --radius-dock: 4px;
+}
+
+/* 4. SANTA BRITÁNICO (Royal Navy, rojo buzón real, marfil y dorado) */
+.santa-shell[data-santa-theme="britanico"] {
+  --page-bg: #f3efe6;
+  --page-pattern:
+    radial-gradient(circle at 10% 10%, rgba(15, 36, 71, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 90% 15%, rgba(185, 28, 28, 0.08) 0%, transparent 42%);
+  --text-main: #102038;
+  --snow-color: rgba(100, 116, 139, 0.72);
+  --snow-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  --stamp-hole: #fffdf9;
+  --stamp-a: #0f2447;
+  --stamp-b: #b91c1c;
+  --stamp-c: #b48a28;
+  --radius-card: 8px;
+  --radius-input: 6px;
+  --radius-chip: 6px;
+  --radius-btn: 6px;
+  --radius-dock: 8px;
+}
+
+/* 5. SANTA NEGRO (Noir Luxury, obsidiana, grafito, oro champaña) */
+.santa-shell[data-santa-theme="negro"] {
+  --page-bg: #050507;
+  --page-pattern:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 85% 90%, rgba(161, 161, 170, 0.1) 0%, transparent 42%);
+  --text-main: #fafafa;
+  --snow-color: rgba(244, 244, 245, 0.72);
+  --snow-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+  --stamp-hole: #121217;
+  --stamp-a: #27272a;
+  --stamp-b: #d4af37;
+  --stamp-c: #71717a;
+  --radius-card: 2px;
+  --radius-input: 2px;
+  --radius-chip: 2px;
+  --radius-btn: 2px;
+  --radius-dock: 2px;
+}
+
+/* 6. SANTA PIRATA (Recomendado — pergamino náutico, madera, turquesa, oro) */
+.santa-shell[data-santa-theme="pirata"] {
+  --page-bg: #eadbc0;
+  --page-pattern:
+    radial-gradient(circle at 15% 15%, rgba(13, 148, 136, 0.1) 0%, transparent 42%),
+    radial-gradient(circle at 85% 85%, rgba(120, 53, 15, 0.12) 0%, transparent 45%);
+  --text-main: #23150c;
+  --snow-color: rgba(15, 118, 110, 0.62);
+  --snow-shadow: 0 0 6px rgba(255, 250, 235, 0.9);
+  --stamp-hole: #f9f0dc;
+  --stamp-a: #7c2d12;
+  --stamp-b: #0f766e;
+  --stamp-c: #b45309;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-chip: 8px;
+  --radius-btn: 10px;
+  --radius-dock: 10px;
+}
+
+/* 7. SANTA CHEF (Recomendado — crema mantequilla, horno burdeos, romero, miel) */
+.santa-shell[data-santa-theme="chef"] {
+  --page-bg: #fdf3e3;
+  --page-pattern:
+    radial-gradient(circle at 12% 14%, rgba(194, 65, 12, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(21, 128, 61, 0.09) 0%, transparent 40%);
+  --text-main: #2a1810;
+  --snow-color: rgba(180, 130, 95, 0.65);
+  --snow-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+  --stamp-hole: #fffaf2;
+  --stamp-a: #9a3412;
+  --stamp-b: #15803d;
+  --stamp-c: #d97706;
+  --radius-card: 22px;
+  --radius-input: 14px;
+  --radius-chip: 9999px;
+  --radius-btn: 14px;
+  --radius-dock: 18px;
+}
+
+/* Borde tipo sello postal dentado dinámico según el tema */
+.stamp-postcard {
+  position: relative;
+  padding: 13px;
+  background-color: var(--stamp-hole);
+  background-image:
+    radial-gradient(circle at 0 50%, var(--stamp-hole) 5px, transparent 5.5px),
+    radial-gradient(circle at 100% 50%, var(--stamp-hole) 5px, transparent 5.5px),
+    radial-gradient(circle at 50% 0, var(--stamp-hole) 5px, transparent 5.5px),
+    radial-gradient(circle at 50% 100%, var(--stamp-hole) 5px, transparent 5.5px),
+    repeating-linear-gradient(
+      -45deg,
+      var(--stamp-a) 0px,
+      var(--stamp-a) 12px,
+      #fffcf5 12px,
+      #fffcf5 18px,
+      var(--stamp-b) 18px,
+      var(--stamp-b) 30px,
+      #fffcf5 30px,
+      #fffcf5 36px,
+      var(--stamp-c) 36px,
+      var(--stamp-c) 48px,
+      #fffcf5 48px,
+      #fffcf5 54px
+    );
+  background-size:
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    auto;
+  background-position:
+    left -9px top 0,
+    right -9px top 0,
+    left 0 top -9px,
+    left 0 bottom -9px,
+    0 0;
+  background-repeat:
+    repeat-y,
+    repeat-y,
+    repeat-x,
+    repeat-x,
+    repeat;
+  border-radius: var(--radius-input);
+}
+
+.postcard-paper {
+  background-color: #fffcf5;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 12% 90%, rgba(146, 64, 14, 0.07) 0%, transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(148, 163, 184, 0.17) 31px,
+      rgba(148, 163, 184, 0.17) 32px
+    );
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 2.2s ease-in-out infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * -0.5), 112vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--snow-color, rgba(240, 249, 255, 0.85));
+  text-shadow: var(--snow-shadow, 0 0 6px rgba(255, 255, 255, 0.8));
+  line-height: 1;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+}
