@@ -7,6 +7,26 @@ body {
     BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Cursor navideño de bastón de caramelo */
+html,
+body,
+.santa-shell {
+  cursor: url("/candy-cane-cursor.svg") 5 5, auto;
+}
+
+a,
+button,
+[role="button"],
+[role="tab"],
+.cursor-pointer {
+  cursor: url("/candy-cane-pointer.svg") 5 5, pointer !important;
+}
+
+input,
+textarea {
+  cursor: text;
+}
+
 .font-serif-holiday {
   font-family:
     "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino,

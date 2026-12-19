@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <clipPath id="cane-clip">
+      <path d="M5 10 C5 4.2, 13.5 3.2, 16.5 7.2 L26.5 23.8 C27.8 26, 26.8 28.8, 24.4 29.8 C22.1 30.8, 19.6 29.6, 18.4 27.5 L10.2 13.8 C9.4 12.4, 7.6 12.6, 7.4 14.1 C7.3 15.1, 6.4 15.8, 5.4 15.6 C4.3 15.4, 3.6 14.3, 3.8 13.1 C4 11.8, 4.3 10.9, 5 10 Z" />
+    </clipPath>
+  </defs>
+  <!-- Sombra sutil para buen contraste en temas claros y oscuros -->
+  <path d="M5 10 C5 4.2, 13.5 3.2, 16.5 7.2 L26.5 23.8 C27.8 26, 26.8 28.8, 24.4 29.8 C22.1 30.8, 19.6 29.6, 18.4 27.5 L10.2 13.8 C9.4 12.4, 7.6 12.6, 7.4 14.1 C7.3 15.1, 6.4 15.8, 5.4 15.6 C4.3 15.4, 3.6 14.3, 3.8 13.1 C4 11.8, 4.3 10.9, 5 10 Z" fill="#ffffff" stroke="#7f1d1d" stroke-width="1.8" stroke-linejoin="round" />
+  <!-- Franjas rojas de caramelo -->
+  <g clip-path="url(#cane-clip)">
+    <path d="M2 8 L12 2" stroke="#dc2626" stroke-width="3.2" />
+    <path d="M6 15 L19 7" stroke="#dc2626" stroke-width="3.2" />
+    <path d="M10 21 L23 13" stroke="#dc2626" stroke-width="3.2" />
+    <path d="M14 27 L27 19" stroke="#dc2626" stroke-width="3.2" />
+    <path d="M18 33 L31 25" stroke="#dc2626" stroke-width="3.2" />
+  </g>
+  <!-- Contorno limpio -->
+  <path d="M5 10 C5 4.2, 13.5 3.2, 16.5 7.2 L26.5 23.8 C27.8 26, 26.8 28.8, 24.4 29.8 C22.1 30.8, 19.6 29.6, 18.4 27.5 L10.2 13.8 C9.4 12.4, 7.6 12.6, 7.4 14.1 C7.3 15.1, 6.4 15.8, 5.4 15.6 C4.3 15.4, 3.6 14.3, 3.8 13.1 C4 11.8, 4.3 10.9, 5 10 Z" fill="none" stroke="#7f1d1d" stroke-width="1.4" stroke-linejoin="round" />
+</svg>
